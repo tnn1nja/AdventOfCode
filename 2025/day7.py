@@ -1,4 +1,4 @@
-class Beam_Tracker:
+class Quantum_Beam_Tracker:
     __beams = {}
     splits = 0
 
@@ -14,7 +14,7 @@ class Beam_Tracker:
         self.add(beam_index-1, timelines)
         self.splits += 1
 
-    def get_beams_indexes(self):
+    def get_beam_indexes(self):
         return [x for x in self.__beams.keys()]
 
     def get_splits(self):
@@ -23,12 +23,14 @@ class Beam_Tracker:
     def get_timelines(self):
         return sum(self.__beams.values())
 
-beams = Beam_Tracker()
-with open("input.txt", "r") as f:
-    beams.add(f.readline().index("S"))
-    for line in f:
-        for beam_index in beams.get_beams_indexes():
-            if line[beam_index] == "^":
+beam_start = "S"
+beam_splitter = "^"
+beams = Quantum_Beam_Tracker()
+with open("input.txt", "r") as file:
+    beams.add(file.readline().index(beam_start))
+    for line in file:
+        for beam_index in beams.get_beam_indexes():
+            if line[beam_index] == beam_splitter:
                 beams.split(beam_index)
 
 print(f"Part One Answer: {beams.get_splits()}")
