@@ -1,10 +1,11 @@
 waypoints = ["r", "o", "y", "g", "b", "v"]
 
-part_one_distance = 0
+part_one = 0
 with open("input.txt", "r") as f:
     pos = 0
     for goal in f.readline():
-        pos = (pos+waypoints.index(goal))%len(waypoints)
-        part_one_distance += (waypoints.index(goal)-pos)%len(waypoints)
+        distance = (waypoints.index(goal)-pos)%len(waypoints)
+        part_one += distance if distance != 0 else len(waypoints)
+        pos = waypoints.index(goal)
 
-print(f"Part One Distance: {part_one_distance}")
+print(f"Part One: {part_one}")
