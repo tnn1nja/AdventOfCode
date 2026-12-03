@@ -1,31 +1,42 @@
-board = []
-with open("input.txt", "r") as f:
-    board = [list(x.strip()) for x in f.readlines()]
+class Forest:
+    def __init__(self, filename):
+        with open(filename, "r") as f:
+            self.board = [list(x.strip()) for x in f.readlines()]
+        self.size = len(self.board)
 
-def is_tree(x, y):
-    return 0 <= x < len(board) and\
-        0 <= y < len(board[x]) and\
-        board[x][y] == '#'
+    def is_tree(self, x, y):
+        return 0 <= x < len(self.board) and\
+            0 <= y < len(self.board[x]) and\
+            self.board[x][y] == '#'
 
-def is_straight_tree_square(x, y, length):
-    return is_tree(x+length, y) and\
-        is_tree(x, y+length) and\
-        is_tree(x+length, y+length)
+    def get_tree_square_count(self):
+        total_straight_squares = 0
+        total_skewed_squares = 0
 
-def is_skewed_tree_square(x, y, length, skew):
-    return is_tree(x+skew, y+length) and\
-        is_tree(x+skew+length, y+length-skew) and\
-        is_tree(x+length, y-skew)
-    
-total_straight_squares = 0
-total_skewed_squares = 0
-for x in range(len(board)):
-    for y in range(len(board[x])):
-        if is_tree(x, y):
-            for length in range(1, len(board[x])-y):
-                total_straight_squares += is_straight_tree_square(x, y, length)
-                for skew in range(1, len(board)-x-length):
-                    total_skewed_squares += is_skewed_tree_square(x, y, length, skew)
+        for x in range(self.size):
+            for y in range(self.size):
+                if self.is_tree(x, y):
+                    for length in range(1, self.size-y):
+                        if self._is_straight_tree_square_root(x, y, length):
+                            total_straight_squares += 1
+                        for skew in range(1, self.size-x-length):
+                            if self._is_skewed_tree_square_root(x, y, length, skew):
+                                total_skewed_squares += 1
 
-print(f"Part One: {total_straight_squares}")
-print(f"Part Two: {total_straight_squares+total_skewed_squares}")
+        return (total_straight_squares, total_skewed_squares)
+
+    def _is_straight_tree_square_root(self, x, y, length):
+        return self.is_tree(x+length, y) and\
+            self.is_tree(x, y+length) and\
+            self.is_tree(x+length, y+length)
+
+    def _is_skewed_tree_square_root(self, x, y, length, skew):
+        return self.is_tree(x+skew, y+length) and\
+            self.is_tree(x+skew+length, y+length-skew) and\
+            self.is_tree(x+length, y-skew)
+
+
+forest = Forest("input.txt")
+straight_squares, skewed_squares = forest.get_tree_square_count()
+print(f"Part One: {straight_squares}")
+print(f"Part Two: {straight_squares + skewed_squares}")
