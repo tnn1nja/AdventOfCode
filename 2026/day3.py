@@ -9,22 +9,22 @@ class Forest:
             self.board[x][y] == '#'
 
     def _is_valid_coords(self, x, y):
-        return 0 <= x < len(self.board) and\
-            0 <= y <= len(self.board[x])
+        return 0 <= x < self.size and\
+            0 <= y < self.size
 
     def get_tree_square_counts(self):
-        total_straight_squares = 0
-        total_skewed_squares = 0
+        straight_squares = 0
+        skewed_squares = 0
         for x in range(self.size-1):
             for y in range(self.size-1):
                 if self.is_tree(x, y):
                     for length in range(1, self.size-y):
                         if self._is_straight_tree_square_root(x, y, length):
-                            total_straight_squares += 1
+                            straight_squares += 1
                         for skew in range(1, self.size-x-length):
                             if self._is_skewed_tree_square_root(x, y, length, skew):
-                                total_skewed_squares += 1
-        return (total_straight_squares, total_skewed_squares)
+                                skewed_squares += 1
+        return (straight_squares, skewed_squares)
 
     def _is_straight_tree_square_root(self, x, y, length):
         return self.is_tree(x+length, y) and\
