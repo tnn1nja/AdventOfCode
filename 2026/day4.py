@@ -1,11 +1,13 @@
+wildcard = "?"
+
 def matches(x, y):
-    return x == "?" or y == "?" or x == y
+    return x == wildcard or y == wildcard or x == y
 
 def valid_pattern(barcode, pattern):
     for i in range(len(barcode)):
         pattern_index = i%len(pattern)
         if matches(barcode[i], pattern[pattern_index]):
-            if pattern[pattern_index] == "?":
+            if pattern[pattern_index] == wildcard:
                 pattern[pattern_index] = barcode[i]
         else:
             return False
