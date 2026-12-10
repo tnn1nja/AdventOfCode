@@ -88,24 +88,39 @@ auto getButtonsFromFile(std::string filename){
     return buttons;
 }
 
-void testAllButtons(std::vector<std::function<int(int)>>& buttons, std::set<int>& results, int value, int depth){
+void testAllButtons(std::vector<std::function<int(int)>>& buttons,
+                    std::set<int>& results, int value, int depth){
     depth--;
     for(std::function<int(int)> button: buttons){
-        value = button(value);
-        results.insert(value);
-        if (depth > 0){
-            testAllButtons(buttons, results, value, depth);
+        int newValue = button(value);
+
+        if(results.find(newValue) != results.end()){
+            continue;
         }
+
+        if(newValue > 9999){
+            continue;
+        }
+
+        results.insert(newValue);
+        if (depth != 0){ //!= allows infinite depth
+            testAllButtons(buttons, results, newValue, depth);
+        } 
     }
 }
 
 int main(){
-    auto buttons = getButtonsFromFile("test.txt");
+    auto buttons = getButtonsFromFile("input.txt");
 
     std::set<int> results;
-    int startValue = 0;
-    testAllButtons(buttons, results, startValue, 3);
-    std::cout << std::accumulate(results.begin(), results.end(), 0) << std::endl;
+    testAllButtons(buttons, results, 0, 3);
+    std::cout << "Part One: " << 
+            std::accumulate(results.begin(), results.end(), 0) << std::endl;
+
+    results.clear();
+    testAllButtons(buttons, results, 0, -1);
+    std::cout << "Part Two: " <<
+            std::accumulate(results.begin(), results.end(), 0) << std::endl;
 
     return 0;
 }
