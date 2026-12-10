@@ -8,6 +8,8 @@
 #include <set>
 #include <numeric>
 
+#define BUTTON std::function<int(int)>
+
 int appendButton(int value, int modifier){
     return value*10 + modifier;
 }
@@ -45,11 +47,14 @@ auto getButtonsFromFile(std::string filename){
     //Read File
     std::string line;
     std::ifstream file(filename);
+    if(!file.is_open()){
+        throw std::invalid_argument("Cannot open file: " + filename);
+    }
     std::getline(file, line);
     file.close();
 
     //Process File
-    std::vector<std::function<int(int)>> buttons;
+    std::vector<BUTTON> buttons;
     std::string button;
     std::stringstream lineStream(line);
     while(std::getline(lineStream, button, ' ')){
@@ -88,20 +93,17 @@ auto getButtonsFromFile(std::string filename){
     return buttons;
 }
 
-void testAllButtons(std::vector<std::function<int(int)>>& buttons,
+void testAllButtons(std::vector<BUTTON>& buttons,
                     std::set<int>& results, int value, int depth){
     depth--;
-    for(std::function<int(int)> button: buttons){
+    for(BUTTON button: buttons){
         int newValue = button(value);
-
-        if(results.find(newValue) != results.end()){
+        if(depth < 0 && results.find(newValue) != results.end()){
             continue;
         }
-
         if(newValue > 9999){
             continue;
         }
-
         results.insert(newValue);
         if (depth != 0){ //!= allows infinite depth
             testAllButtons(buttons, results, newValue, depth);
@@ -110,7 +112,13 @@ void testAllButtons(std::vector<std::function<int(int)>>& buttons,
 }
 
 int main(){
-    auto buttons = getButtonsFromFile("input.txt");
+    std::vector<BUTTON> buttons;
+    try{
+        buttons = getButtonsFromFile("input.txt");
+    }catch(std::invalid_argument e){
+        std::cout << e.what() << std::endl;
+        return EXIT_FAILURE;
+    }
 
     std::set<int> results;
     testAllButtons(buttons, results, 0, 3);
@@ -122,5 +130,5 @@ int main(){
     std::cout << "Part Two: " <<
             std::accumulate(results.begin(), results.end(), 0) << std::endl;
 
-    return 0;
+    return EXIT_SUCCESS;
 }
