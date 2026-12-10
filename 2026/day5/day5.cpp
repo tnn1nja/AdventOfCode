@@ -57,7 +57,7 @@ int main(){
     std::stringstream lineStream(line);
     while(std::getline(lineStream, button, ' ')){
         if (button.at(1) == '*'){
-            button.at(2)
+            std::stoi(button.at(2))
         }
     }
 
