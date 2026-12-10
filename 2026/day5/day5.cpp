@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <sstream>
 #include <fstream>
 #include <algorithm>
 #include <functional>
@@ -39,6 +40,7 @@ int backspaceButton(int value){
 }
 
 int main(){
+    //Read File
     std::string line;
     std::ifstream file("test.txt");
     if(file.is_open()){
@@ -49,8 +51,15 @@ int main(){
         return -1;
     }
 
+    //Process File
     std::vector<std::function<int()>> buttons;
-    
+    std::string button;
+    std::stringstream lineStream(line);
+    while(std::getline(lineStream, button, ' ')){
+        if (button.at(1) == '*'){
+            button.at(2)
+        }
+    }
 
     return 0;
 }

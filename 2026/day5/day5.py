@@ -25,6 +25,5 @@ for i in range(len(buttons)):
     if ">" in buttons[i]:
         buttons[i] = ">" + buttons[i]
         buttons[i] = buttons[i].replace("-", "")
-    if 
 
 print(buttons)
